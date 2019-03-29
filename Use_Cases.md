@@ -14,7 +14,8 @@
 * Referee
 * Team №1
 * Team №2
-Параметры для каждой команды:
+
+**Параметры для каждой команды:**
 * Full Time Goals
 * Half Time Goals
 * Shots
