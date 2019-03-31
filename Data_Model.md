@@ -36,3 +36,85 @@ _**Объем документа в среднем:**_ 120b.
 **_Объем всей БД:_**  V = 120b * N, где N количество документов в БД (N=304).
 
 **V = 36480b = 35,625kb.**
+
+### Запросы
+**Запрос на добавление матча**
+
+`db.matchs.insert_one({  
+ "AC": 5,
+"AF": 11, 
+    "AR": 0, 
+    "AS": 10, 
+    "AST": 9, 
+    "AY": 2, 
+    "AwayTeam": "Crystal Palace", 
+    "Date": "2018-08-11", 
+    "FTAG": 2, 
+    "FTHG": 0, 
+    "FTR": "A", 
+    "HC": 5, 
+    "HF": 9, 
+    "HR": 0, 
+    "HS": 15, 
+    "HST": 6, 
+    "HTAG": 1, 
+    "HTHG": 0, 
+    "HTR": "A", 
+    "HY": 1, 
+    "HomeTeam": "Fulham", 
+    "Referee": "M Dean" 
+},)`
+
+Для добавления матча нужен один запрос.
+
+**Запрос на поиск матча**
+ 
+`db.matchs.find(
+        {"AC": 5, "AF": 11, "AR": 0, "AS": 10, "AST": 9, "AY": 2},
+    	{"_id": 0, "AwayTeam": 1, "HomeTeam": 1}).sort("Date")`
+ 
+Для поиска матча нужен запрос.
+
+**Запрос на получение статистики команды**
+ 
+`db.matchs.aggregate([
+{"$match": {"$or": [{"AwayTeam":"Chelsea"}, {"HomeTeam": "Chelsea"}]}},	{"$group": {
+    	"_id": "null",
+    	"Matches": {"$sum": 1},
+    	"FTHG": {"$sum": "$FTHG"},
+    	"HS": {"$sum": "$HS"},
+    	"AS": {"$sum": "$AS"},
+	"AC": {"$sum": "$AC"}, 
+	"AF": {"$sum": "$AF"}, 
+   "AR": {"$sum": "$AR"}, 
+   "AS": {"$sum": "$AS"}, 
+   "AST": {"$sum": "$AST"}, 
+   "AY": {"$sum": "$AY"}, 
+   "FTAG": {"$sum": "$FTAG"}, 
+   "FTHG": {"$sum": "$FTHG"}, 
+   "FTR": {"$sum": "$FTR"},
+   "HC": {"$sum": "$HC"},
+   "HF": {"$sum": "$HF"},
+   "HR": {"$sum": "$HR"},
+   "HS": {"$sum": "$HS"},
+   "HST": {"$sum": "$HST"},
+   "HTAG": {"$sum": "$HTAG"},
+   "HTHG": {"$sum": "$HTHG"},
+   "HTR": {"$sum": "$HTR"},
+   "HY": {"$sum": "$HY"},
+ 	}
+	}
+])`
+
+Для получение статистики команды нужен запрос.
+ 
+**Запрос на сравнение двух команд**
+
+`db.matchs.find(
+    	{"$or": [
+        	{"$and": [{"AwayTeam": teamA}, {"HomeTeam": teamB}]},
+        	{"$and": [{"AwayTeam": teamB}, {"HomeTeam": teamA}]}
+    	]},
+    	{"_id": 0}).sort("Date")`
+
+Для сравнения двух команд нужен запрос.
