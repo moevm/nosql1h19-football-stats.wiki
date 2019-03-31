@@ -46,11 +46,12 @@ _**V = 483360b = 472kb.**_
 
 **Запрос на поиск матча**
 
+Для поиска матча нужен один запрос.
+
 _Примеры:_
 
 * `db.matchs.find( {"AC": 9, "AF": 11, "AR": 0, "AS": 17, "AST": 8, "AY": 3, $or:[{"AwayTeam" : "West Ham"},{"HomeTeam" : "West Ham"}], "Date": "2014-08-23", "FTAG": 3, "FTHG": 1, "FTR": "A", "HC": 6, "HF": 14, "HR": 0} )`
 * `db.matchs.find( {"AC": 9, "AF": 11, "AR": 0, "AS": 17, "AST": 8, "AY": 3, $or:[{"AwayTeam" : "West Ham","HomeTeam" : "North Ham"},{"AwayTeam" : "North Ham","HomeTeam" : "West Ham"}], "Date": "2014-08-23", "FTAG": 3, "FTHG": 1, "FTR": "A", "HC": 6, "HF": 14, "HR": 0} ) `
-Для поиска матча нужен запрос.
 
 **Запрос на получение статистики команды**
  
