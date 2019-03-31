@@ -186,3 +186,4 @@ _**Итог: V = 14b.**_
 
 `SELECT * FROM Matchs(WHERE HomeTeam = (SELECT id FROM Teams WHERE name = “Man United - Leicester”) )`
 
+## Сравнение SQL и NoSQL
