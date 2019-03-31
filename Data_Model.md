@@ -40,30 +40,7 @@ _**V = 483360b = 472kb.**_
 ### Запросы
 **Запрос на добавление матча**
 
-`db.matchs.insert_one({  
- "AC": 5,
-"AF": 11, 
-    "AR": 0, 
-    "AS": 10, 
-    "AST": 9, 
-    "AY": 2, 
-    "AwayTeam": "Crystal Palace", 
-    "Date": "2018-08-11", 
-    "FTAG": 2, 
-    "FTHG": 0, 
-    "FTR": "A", 
-    "HC": 5, 
-    "HF": 9, 
-    "HR": 0, 
-    "HS": 15, 
-    "HST": 6, 
-    "HTAG": 1, 
-    "HTHG": 0, 
-    "HTR": "A", 
-    "HY": 1, 
-    "HomeTeam": "Fulham", 
-    "Referee": "M Dean" 
-},)`
+`db.matchs.insert_one({  "AC": 5,"AF": 11, "AR": 0, "AS": 10, "AST": 9, "AY": 2, "AwayTeam": "Crystal Palace", "Date": "2018-08-11",  "FTAG": 2, "FTHG": 0, "FTR": "A", "HC": 5, "HF": 9, "HR": 0, "HS": 15, "HST": 6, "HTAG": 1, "HTHG": 0,"HTR": "A", "HY": 1, "HomeTeam": "Fulham", "Referee": "M Dean" },)`
 
 Для добавления матча нужен один запрос.
 
@@ -76,46 +53,15 @@ _**V = 483360b = 472kb.**_
 **Запрос на получение статистики команды**
  
 `db.matchs.aggregate([
-{"$match": {"$or": [{"AwayTeam":"Chelsea"}, {"HomeTeam": "Chelsea"}]}},	{"$group": {
-    	"_id": "null",
-    	"Matches": {"$sum": 1},
-    	"FTHG": {"$sum": "$FTHG"},
-    	"HS": {"$sum": "$HS"},
-    	"AS": {"$sum": "$AS"},
-	"AC": {"$sum": "$AC"}, 
-	"AF": {"$sum": "$AF"}, 
-   "AR": {"$sum": "$AR"}, 
-   "AS": {"$sum": "$AS"}, 
-   "AST": {"$sum": "$AST"}, 
-   "AY": {"$sum": "$AY"}, 
-   "FTAG": {"$sum": "$FTAG"}, 
-   "FTHG": {"$sum": "$FTHG"}, 
-   "FTR": {"$sum": "$FTR"},
-   "HC": {"$sum": "$HC"},
-   "HF": {"$sum": "$HF"},
-   "HR": {"$sum": "$HR"},
-   "HS": {"$sum": "$HS"},
-   "HST": {"$sum": "$HST"},
-   "HTAG": {"$sum": "$HTAG"},
-   "HTHG": {"$sum": "$HTHG"},
-   "HTR": {"$sum": "$HTR"},
-   "HY": {"$sum": "$HY"},
- 	}
-	}
-])`
+{"$match": {"$or": [{"AwayTeam":"Chelsea"}, {"HomeTeam": "Chelsea"}]}},	{"$group": {"_id": "null","Matches": {"$sum": 1},"FTHG": {"$sum": "$FTHG"},"HS": {"$sum": "$HS"},"AS": {"$sum": "$AS"},"AC": {"$sum": "$AC"}, "AF": {"$sum": "$AF"},"AR": {"$sum": "$AR"}, "AS": {"$sum": "$AS"}, "AST": {"$sum": "$AST"}, "AY": {"$sum": "$AY"}, "FTAG": {"$sum": "$FTAG"}, "FTHG": {"$sum": "$FTHG"}, "FTR": {"$sum": "$FTR"},"HC": {"$sum": "$HC"},"HF": {"$sum": "$HF"},"HR": {"$sum": "$HR"},"HS": {"$sum": "$HS"},"HST": {"$sum": "$HST"},"HTAG": {"$sum": "$HTAG"},"HTHG": {"$sum": "$HTHG"},"HTR": {"$sum": "$HTR"},"HY": {"$sum": "$HY"},}} ])`
 
-Для получение статистики команды нужен запрос.
+Для получения статистики команды нужен один запрос.
  
 **Запрос на сравнение двух команд**
 
-`db.matchs.find(
-    	{"$or": [
-        	{"$and": [{"AwayTeam": teamA}, {"HomeTeam": teamB}]},
-        	{"$and": [{"AwayTeam": teamB}, {"HomeTeam": teamA}]}
-    	]},
-    	{"_id": 0}).sort("Date")`
+`db.matchs.find({"$or": [ {"$and": [{"AwayTeam": teamA}, {"HomeTeam": teamB}]}, {"$and": [{"AwayTeam": teamB}, {"HomeTeam": teamA}]} ]}, {"_id": 0}).sort("Date")`
 
-Для сравнения двух команд нужен запрос.
+Для сравнения двух команд нужен один запрос.
 
 ## SQL модель данных
 ![](https://pp.userapi.com/c855532/v855532979/14111/c1AuB-06EOU.jpg)
@@ -169,21 +115,36 @@ _**Итог: V = 14b.**_
 **Результат: V = 4028 * 88 + 20 * 28 + 7 * 14 = 355122b = 346,8kb**
 
 ### Запросы
-Запрос на добавление команд:
+Для добавления записи в таблицу используется один запрос.
+
+_Примеры:_
+* Запрос на добавление команд:
 
 `INSERT INTO Teams (“Man United - Leicester”)`
 
-Запроса на добавление судьи:
+* Запроса на добавление судьи:
 
 `INSERT INTO Referees(“A Marriner”)`
 
-Запроса на добавление матча:
+* Запроса на добавление матча:
 
 `INSERT INTO Match(1,7,2,5,3,2,5,2,4,1,5,5,1,1,0,4,1,0,1)`
 
+При поиске создается вложенность запросов, поэтому их количество увеличивается.
 
-Запрос на получение всех матчей домашней команды по названию команды:
+_Пример:_
+* Запрос на получение всех матчей домашней команды по названию команды:
 
 `SELECT * FROM Matchs(WHERE HomeTeam = (SELECT id FROM Teams WHERE name = “Man United - Leicester”) )`
 
 ## Сравнение SQL и NoSQL
+
+**1.** SQL модель выигрывает по количеству занимаемого объема _( 346,8kb - SQL vs 472kb - NoSQL )_.
+
+**2.** В SQL потребовалось создать целых 3 таблицы. В NoSQL используется всего одна коллекция. Выигрывает NoSQL.
+
+**3.** Количество запросов для NoSQL модели данных гораздо меньше, чем для SQL. Выигрывает NoSQL.
+
+**4.** NoSQL реализация будет выигрывать в структуре и скорости сложных запросов. Выигрывает NoSQL.
+
+Выбор сделан в пользу NoSQL модели.
