@@ -48,6 +48,6 @@
 Для сравнения двух команд, в разделе _Compare two teams_, пользователь выбирает названия команд _Team1_ и _Team2_ и нажимает на кнопку _compare_. После этого появляются статистики двух команд, а также график сравнения. 
 Чтобы вернуться в главное меню, следует нажать кнопку _Back to main_.
 # Макет пользовательского интерфейса
-![](https://pp.userapi.com/c854424/v854424819/156f1/Z5ahPlyxUM8.jpg)
+![](https://psv4.userapi.com/c848016/u146347026/docs/d2/e61d3a12bf1a/model.png?extra=XMyW6VwjiYTY8_EjqZgDWQ1r5JkMkkQ9VNSjTOuKiqTIwQtjrTDqLK1IssRvBnZAuGDH3Jy7G2PUAy-fUVVeEhOosdxHYrLyU6qN6Q-3NmG_WYnDc5U9faCBFmcem4d87Uo1LTtT6Nh7byrK1QJdJFnnmg)
 **Ссылка:**
 https://app.moqups.com/jNMJTa8zST/view/page/ad64222d5
